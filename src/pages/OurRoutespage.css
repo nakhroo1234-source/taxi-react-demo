@@ -1,0 +1,199 @@
+
+.routes-list-section {
+  padding: 65px 0 85px;
+  background: #f0f0e9;
+}
+
+.taxi-routes-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 40px;
+}
+
+.taxi-routes-tag {
+  display: inline-block;
+  color: #b47d19;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.taxi-routes-heading h2 {
+  color: #202020;
+  font-size: 36px;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+.taxi-routes-heading p {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.routes-page-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 340px));
+  justify-content: center;
+  gap: 25px;
+}
+
+.routes-page-card {
+  background: #fff;
+  border: 1px solid #e7e5dc;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.routes-page-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.11);
+}
+
+.routes-page-image {
+  display: block;
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+}
+
+.routes-page-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.routes-page-card:hover .routes-page-image img {
+  transform: scale(1.06);
+}
+
+.routes-page-content {
+  padding: 23px 22px 25px;
+  text-align: center;
+}
+
+.routes-page-content h3 {
+  font-size: 21px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.routes-page-content h3 a {
+  color: #202020;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.routes-page-content h3 a:hover {
+  color: #b47d19;
+}
+
+.routes-page-content p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 20px;
+  min-height: 48px;
+}
+
+.routes-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 22px;
+  background: #ffbd3d;
+  color: #202020;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.routes-page-btn:hover {
+  background: #202020;
+  color: #fff;
+}
+
+.routes-page-message,
+.routes-page-empty {
+  text-align: center;
+  padding: 35px 15px;
+  color: #555;
+  font-size: 16px;
+}
+
+.routes-page-error {
+  color: #c0392b;
+}
+
+.routes-page-empty h3 {
+  color: #202020;
+  margin-bottom: 8px;
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+  .routes-page-grid {
+    grid-template-columns: repeat(2, minmax(0, 340px));
+  }
+}
+
+/* Mobile */
+@media (max-width: 575px) {
+  .routes-list-section {
+    padding: 45px 15px 60px;
+  }
+
+  .taxi-routes-heading h2 {
+    font-size: 28px;
+  }
+
+  .taxi-routes-heading p {
+    font-size: 14px;
+  }
+
+  .routes-page-grid {
+    grid-template-columns: minmax(0, 360px);
+    gap: 20px;
+  }
+
+  .routes-page-image {
+    height: 200px;
+  }
+
+  .routes-page-content {
+    padding: 20px 16px;
+  }
+}
+
+
+
+/* Our Routes Page Header */
+.routes-page .page-header {
+  background-color: #111;
+}
+
+.routes-page .page-header-box h1 {
+  color: #ffffff;
+}
+
+.routes-page .breadcrumb {
+  color: #ffffff !important;
+}
+
+.routes-page .breadcrumb a {
+  color: #ffbd3d !important;
+  text-decoration: none;
+}
+
+.routes-page .breadcrumb span {
+  color: #ffffff !important;
+}

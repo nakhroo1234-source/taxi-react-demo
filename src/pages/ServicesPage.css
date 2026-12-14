@@ -1,0 +1,263 @@
+
+/* =================================
+   SERVICES PAGE - PROFESSIONAL
+================================= */
+
+.services-list-section {
+  padding: 65px 0 85px;
+  background: #f0f0e9;
+}
+
+/* PAGE HEADER */
+
+.services-page .page-header-box {
+  text-align: center;
+}
+
+.services-page .page-header-box h1 {
+  font-size: 38px;
+  font-weight: 750;
+}
+
+/* SECTION HEADING */
+
+.services-list-section .section-title {
+  max-width: 750px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.services-list-section .section-sub-title {
+  color: #b47d19;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.services-list-section .section-title h2 {
+  color: #202020;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 750;
+  margin: 10px 0;
+}
+
+.services-list-section .section-title p {
+  color: #777;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* SERVICES GRID */
+
+.services-page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 340px));
+  justify-content: center;
+  gap: 25px;
+}
+
+/* SERVICE CARD */
+
+.services-page-card {
+  background: #fff;
+  border: 1px solid #e7e5dc;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .05);
+  transition: .3s ease;
+}
+
+.services-page-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .10);
+}
+
+/* IMAGE */
+
+.services-page-image {
+  display: block;
+  height: 195px;
+  overflow: hidden;
+  background: #e9e9df;
+}
+
+.services-page-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.services-page-card:hover .services-page-image img {
+  transform: scale(1.05);
+}
+
+/* CONTENT */
+
+.services-page-content {
+  padding: 20px 18px 23px;
+  text-align: center;
+}
+
+.services-page-content h3 {
+  margin: 0 0 9px;
+  font-size: 21px;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+}
+
+.services-page-content h3 a {
+  color: #202020;
+  text-decoration: none;
+  transition: .3s ease;
+}
+
+.services-page-content h3 a:hover {
+  color: #bd861f;
+}
+
+.services-page-content p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 17px;
+  overflow-wrap: anywhere;
+}
+
+/* BUTTON */
+
+.services-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 135px;
+  padding: 11px 23px;
+  border-radius: 30px;
+  background: #ffbd3d;
+  border: 1px solid #ffbd3d;
+  color: #202020 !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: .3s ease;
+}
+
+.services-page-btn span {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.services-page-btn:hover {
+  background: #202020;
+  border-color: #202020;
+  color: #fff !important;
+}
+
+/* EMPTY & LOADING */
+
+.services-page-message,
+.services-page-empty {
+  text-align: center;
+  padding: 35px 20px;
+  color: #777;
+}
+
+.services-page-empty {
+  background: #fff;
+  border-radius: 14px;
+}
+
+.services-page-empty h3 {
+  color: #202020;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.services-page-empty p {
+  margin-bottom: 0;
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+  .services-list-section {
+    padding: 50px 0 65px;
+  }
+
+  .services-page-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .services-page-image {
+    height: 175px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 520px) {
+  .services-list-section {
+    padding: 42px 0 55px;
+  }
+
+  .services-list-section .section-title {
+    margin-bottom: 28px;
+  }
+
+  .services-list-section .section-title h2 {
+    font-size: 28px;
+  }
+
+  .services-list-section .section-title p {
+    font-size: 13px;
+  }
+
+  .services-page-grid {
+    grid-template-columns: minmax(0, 360px);
+    gap: 20px;
+  }
+
+  .services-page-image {
+    height: 205px;
+  }
+
+  .services-page-content {
+    padding: 18px 15px 20px;
+  }
+
+  .services-page-content h3 {
+    font-size: 20px;
+  }
+}
+
+.taxi-services-heading {
+  text-align: center;
+  margin: 0 auto 38px;
+}
+
+.taxi-services-tag {
+  display: block;
+  color: #e6530b;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.taxi-services-heading h2 {
+  color: #202020;
+  font-family: 'Poppins', sans-serif;
+  font-size: 36px;
+  font-weight: 750;
+  margin: 0 0 10px;
+}
+
+.taxi-services-heading p {
+  color: #777;
+  font-size: 15px;
+  margin: 0 auto;
+}

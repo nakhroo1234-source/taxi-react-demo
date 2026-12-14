@@ -1,0 +1,161 @@
+
+.our-routes-section {
+  padding: 80px 0;
+  background: #fff;
+}
+
+.our-routes-section .container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.routes-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 45px;
+}
+
+.routes-subtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #d99a13;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.routes-heading h2 {
+  font-size: 38px;
+  font-weight: 800;
+  color: #222;
+  margin: 0 0 15px;
+}
+
+.routes-heading h2 span {
+  color: #ffbd3d;
+}
+
+.routes-heading p {
+  color: #777;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.routes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.route-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.route-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.route-image {
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+}
+
+.route-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.route-card:hover .route-image img {
+  transform: scale(1.07);
+}
+
+.route-content {
+  padding: 23px;
+}
+
+.route-content h3 {
+  font-size: 21px;
+  font-weight: 700;
+  color: #222;
+  margin: 0 0 12px;
+}
+
+.route-content p {
+  color: #777;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0 0 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.route-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #222;
+  background: #ffbd3d;
+  padding: 11px 18px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.route-read-more:hover {
+  background: #222;
+  color: #fff;
+}
+
+.routes-message {
+  text-align: center;
+  padding: 35px 15px;
+  color: #777;
+  font-size: 16px;
+}
+
+@media (max-width: 991px) {
+  .routes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .our-routes-section {
+    padding: 55px 0;
+  }
+
+  .routes-heading h2 {
+    font-size: 29px;
+  }
+
+  .routes-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .route-image {
+    height: 220px;
+  }
+
+  .route-content {
+    padding: 20px;
+  }
+}

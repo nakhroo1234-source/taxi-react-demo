@@ -1,0 +1,788 @@
+
+/* =====================================================
+   RENTGO TAXI TRAVEL WEBSITE - COMPLETE HOME CSS
+   Theme: Premium Yellow / Black / White
+===================================================== */
+
+:root {
+  --taxi-yellow: #ffbd3d;
+  --taxi-yellow-dark: #e9a51e;
+  --taxi-black: #151515;
+  --taxi-dark: #202020;
+  --taxi-text: #292929;
+  --taxi-muted: #777777;
+  --taxi-white: #ffffff;
+  --taxi-light: #f7f7f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.taxi-home {
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+  color: var(--taxi-text);
+}
+
+/* =====================================================
+   HERO SECTION
+===================================================== */
+
+.taxi-hero {
+  position: relative;
+  width: 100%;
+  /* height: 900px; */
+  /* min-height: 850px; */
+  max-height: 1050px;
+  background: var(--taxi-black);
+  color: #fff;
+  isolation: isolate;
+}
+
+/* Background */
+
+.taxi-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+}
+
+.taxi-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation: taxiBackgroundZoom 12s ease-in-out infinite alternate;
+}
+
+@keyframes taxiBackgroundZoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.08);
+  }
+}
+
+/* Background Overlay */
+
+.taxi-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10, 12, 15, 0.92) 0%,
+      rgba(10, 12, 15, 0.78) 42%,
+      rgba(10, 12, 15, 0.25) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(10, 12, 15, 0.95) 0%,
+      rgba(10, 12, 15, 0.15) 65%
+    );
+}
+
+/* =====================================================
+   HERO CONTENT
+===================================================== */
+
+.taxi-hero-container {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 155px 65px 100px;
+}
+
+.taxi-hero-content {
+  width: 100%;
+  max-width: 770px;
+  animation: taxiContentEnter 0.9s ease both;
+}
+
+@keyframes taxiContentEnter {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtitle */
+
+.taxi-hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  margin-bottom: 28px;
+  border: 1px solid rgba(255, 189, 61, 0.45);
+  border-radius: 50px;
+  background: rgba(255, 189, 61, 0.10);
+  color: var(--taxi-yellow);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.taxi-hero-tag span {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--taxi-yellow);
+  box-shadow: 0 0 14px var(--taxi-yellow);
+}
+
+/* Main Heading */
+
+.taxi-hero-content h1 {
+  max-width: 760px;
+  margin: 0 0 25px;
+  color: #fff;
+  font-size: clamp(46px, 6vw, 80px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+.taxi-hero-content h1::after {
+  content: "";
+  display: block;
+  width: 85px;
+  height: 5px;
+  margin-top: 25px;
+  border-radius: 10px;
+  background: var(--taxi-yellow);
+}
+
+/* Description */
+
+.taxi-hero-content p {
+  max-width: 600px;
+  margin: 0 0 32px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+/* =====================================================
+   HERO BUTTONS
+===================================================== */
+
+.taxi-hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.taxi-main-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 58px;
+  padding: 8px 10px 8px 25px;
+  border: 2px solid var(--taxi-yellow);
+  border-radius: 50px;
+  background: var(--taxi-yellow);
+  color: #151515 !important;
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 800;
+  transition: all 0.35s ease;
+}
+
+.taxi-main-btn span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #151515;
+  color: #fff;
+  font-size: 21px;
+  transition: all 0.3s ease;
+}
+
+.taxi-main-btn:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #151515 !important;
+  transform: translateY(-4px);
+}
+
+.taxi-main-btn:hover span {
+  background: var(--taxi-yellow);
+  color: #151515;
+}
+
+.taxi-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  padding: 0 27px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50px;
+  background: transparent;
+  color: #fff !important;
+  text-decoration: none !important;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.taxi-secondary-btn:hover {
+  border-color: var(--taxi-yellow);
+  background: var(--taxi-yellow);
+  color: #151515 !important;
+}
+
+/* =====================================================
+   TRAVEL FEATURES
+===================================================== */
+
+.taxi-travel-points {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 27px;
+  margin-top: 40px;
+}
+
+.taxi-travel-points div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.taxi-travel-points span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--taxi-yellow);
+  color: #151515;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* =====================================================
+   SLIDER CONTROLS
+===================================================== */
+
+.taxi-slider-controls {
+  position: absolute;
+  right: max(calc((100% - 1380px) / 2), 35px);
+  bottom: 96px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.taxi-slider-controls > button {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.taxi-slider-controls > button:hover {
+  border-color: var(--taxi-yellow);
+  background: var(--taxi-yellow);
+  color: #151515;
+}
+
+.taxi-slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.taxi-slider-dots button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.taxi-slider-dots button.active {
+  width: 30px;
+  background: var(--taxi-yellow);
+}
+
+/* =====================================================
+   LOADING
+===================================================== */
+
+.taxi-loading {
+  display: grid;
+  place-items: center;
+  min-height: 400px;
+  color: #222;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* =====================================================
+   HERO + BOOKING FORM: EQUAL WIDTH COLUMNS
+===================================================== */
+
+.taxi-hero {
+  min-height: 720px;
+  max-height: none;
+}
+
+.taxi-hero-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  min-height: 720px;
+  margin: 0 auto;
+  padding: 65px 25px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 35px;
+}
+
+/* LEFT: HERO CONTENT */
+.taxi-hero-content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  color: #fff;
+  animation: taxiContentEnter 0.9s ease both;
+}
+
+.taxi-hero-content h1 {
+  max-width: 100%;
+  font-size: clamp(38px, 4.2vw, 62px);
+}
+
+.taxi-hero-content p {
+  max-width: 100%;
+}
+
+/* RIGHT: BOOKING FORM */
+.taxi-booking-box {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 30px;
+  background: #f7f6ef;
+  border: 1px solid rgba(255, 189, 61, 0.6);
+  border-top: 5px solid var(--taxi-yellow);
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.20);
+  color: #222;
+  animation: taxiFormEnter 0.9s ease both;
+}
+
+@keyframes taxiFormEnter {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.taxi-booking-heading {
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.taxi-booking-heading > span {
+  display: inline-block;
+  color: #df641b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.taxi-booking-heading h2 {
+  margin: 7px 0;
+  color: #222;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.taxi-booking-heading p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.taxi-booking-field {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 14px;
+}
+
+.taxi-booking-field label {
+  display: block;
+  margin-bottom: 7px;
+  color: #333;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.taxi-booking-field input,
+.taxi-booking-field select {
+  display: block;
+  width: 100%;
+  height: 47px;
+  padding: 0 13px;
+  color: #222;
+  background: #fff;
+  border: 1px solid #deded4;
+  border-radius: 7px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.taxi-booking-field input::placeholder { color: #999; }
+
+.taxi-booking-field input:focus,
+.taxi-booking-field select:focus {
+  border-color: var(--taxi-yellow-dark);
+  box-shadow: 0 0 0 3px rgba(255, 189, 61, 0.15);
+}
+
+.taxi-booking-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.taxi-booking-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+  min-height: 49px;
+  margin-top: 8px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--taxi-yellow);
+  color: #222;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.taxi-booking-submit:hover {
+  background: #222;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.taxi-booking-submit span { font-size: 20px; }
+
+/* SLIDER CONTROLS POSITION */
+.taxi-slider-controls {
+  right: max(calc((100% - 1280px) / 2), 25px);
+  bottom: 20px;
+}
+
+/* =====================================================
+   LAPTOP / TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+  .taxi-hero,
+  .taxi-hero-container {
+    min-height: 680px;
+  }
+
+  .taxi-hero-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    padding: 65px 22px;
+  }
+
+  .taxi-booking-box { padding: 23px; }
+  .taxi-hero-content h1 { font-size: clamp(34px, 4vw, 48px); }
+  .taxi-booking-heading h2 { font-size: 24px; }
+}
+
+@media (max-width: 767px) {
+  .taxi-hero {
+    min-height: 0;
+    max-height: none;
+  }
+
+  .taxi-hero-bg { height: 100%; }
+
+  .taxi-hero-overlay {
+    background:
+      linear-gradient(90deg, rgba(10, 12, 15, 0.92), rgba(10, 12, 15, 0.72)),
+      linear-gradient(0deg, rgba(10, 12, 15, 0.9), transparent 75%);
+  }
+
+  .taxi-hero-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    min-height: 0;
+    padding: 75px 16px 75px !important;
+  }
+
+  .taxi-hero-content,
+  .taxi-booking-box {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .taxi-hero-content { text-align: center; }
+
+  .taxi-hero-tag {
+    justify-content: center;
+    padding: 9px 14px;
+    margin-bottom: 20px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .taxi-hero-content h1 {
+    font-size: clamp(32px, 8vw, 45px);
+    line-height: 1.13;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+  }
+
+  .taxi-hero-content h1::after {
+    width: 60px;
+    height: 4px;
+    margin: 18px auto 0;
+  }
+
+  .taxi-hero-content p {
+    margin: 0 auto 23px;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .taxi-hero-buttons { justify-content: center; gap: 10px; }
+
+  .taxi-main-btn {
+    min-height: 49px;
+    padding-left: 16px;
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  .taxi-main-btn span {
+    width: 33px;
+    height: 33px;
+    font-size: 17px;
+  }
+
+  .taxi-secondary-btn {
+    min-height: 49px;
+    padding: 0 14px;
+    font-size: 11px;
+  }
+
+  .taxi-travel-points {
+    justify-content: center;
+    gap: 12px 18px;
+    margin-top: 25px;
+  }
+
+  .taxi-travel-points div { font-size: 11px; }
+  .taxi-travel-points span { width: 19px; height: 19px; font-size: 11px; }
+
+  .taxi-booking-box { padding: 23px 18px; }
+  .taxi-booking-heading { margin-bottom: 18px; }
+  .taxi-booking-heading h2 { font-size: 23px; }
+  .taxi-booking-heading p { font-size: 12px; }
+  .taxi-booking-field { margin-bottom: 13px; }
+  .taxi-booking-field input,
+  .taxi-booking-field select { height: 46px; }
+
+  .taxi-slider-controls {
+    right: 16px;
+    bottom: 12px;
+    gap: 9px;
+  }
+
+  .taxi-slider-controls > button { width: 35px; height: 35px; font-size: 16px; }
+  .taxi-slider-dots { gap: 6px; }
+}
+
+@media (max-width: 480px) {
+  .taxi-hero-container { padding-left: 14px !important; padding-right: 14px !important; }
+  .taxi-hero-content h1 { font-size: 30px; }
+  .taxi-hero-content p { font-size: 13px; }
+  .taxi-hero-buttons { flex-direction: column; }
+  .taxi-main-btn,
+  .taxi-secondary-btn { width: 100%; }
+  .taxi-booking-box { padding: 20px 15px; }
+  .taxi-booking-row { grid-template-columns: 1fr; gap: 0; }
+  .taxi-booking-heading h2 { font-size: 22px; }
+}
+
+@media (max-width: 380px) {
+  .taxi-hero-content h1 { font-size: 28px; }
+  .taxi-booking-box { padding: 18px 13px; }
+  .taxi-booking-field input,
+  .taxi-booking-field select { font-size: 12px; }
+}
+
+/* =====================================================
+   REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .taxi-hero-bg img,
+  .taxi-hero-content,
+  .taxi-booking-box { animation: none !important; }
+
+  .taxi-main-btn,
+  .taxi-secondary-btn,
+  .taxi-slider-controls > button,
+  .taxi-booking-submit { transition: none !important; }
+}
+
+
+/* HERO CONTENT 60% - BOOKING FORM 40% */
+
+.taxi-hero-container {
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  max-width: 1350px;
+}
+
+.taxi-hero-content {
+  width: 100%;
+  max-width: 100%;
+}
+
+.taxi-booking-box {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* TABLET */
+@media (max-width: 991px) {
+  .taxi-hero-container {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  .taxi-hero-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .taxi-hero-content,
+  .taxi-booking-box {
+    width: 100%;
+    max-width: 500px;
+  }
+}
+
+
+.taxi-booking-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+
+.taxi-booking-field {
+  width: 100%;
+  min-width: 0;
+}
+
+.taxi-booking-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.taxi-booking-field input,
+.taxi-booking-field textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #e3e3e3;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.taxi-booking-field input {
+  height: 50px;
+}
+
+.taxi-booking-field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.taxi-booking-field input:focus,
+.taxi-booking-field textarea:focus {
+  border-color: #e5a900;
+}
+
+.taxi-booking-full {
+  grid-column: 1 / -1;
+}
+
+.taxi-booking-submit {
+  margin-top: 20px;
+}
+
+/* Mobile */
+@media (max-width: 575px) {
+  .taxi-booking-form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .taxi-booking-full {
+    grid-column: auto;
+  }
+}

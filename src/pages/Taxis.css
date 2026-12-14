@@ -1,0 +1,343 @@
+
+/* =====================================
+   TAXI SECTION
+===================================== */
+
+.taxi-section {
+  width: 100%;
+  padding: 65px 20px 75px;
+  background: #e9ebe5;
+  font-family: 'Inter', sans-serif;
+}
+
+.taxi-section .container {
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* SECTION HEADING */
+
+.taxi-section-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin: 0 auto 38px;
+}
+
+.taxi-section-tag {
+  display: block;
+  color: #e6530b;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.taxi-section-header h2 {
+  max-width: 750px;
+  margin: 0 auto;
+  color: #202020;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(28px, 3.5vw, 38px);
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+/* TAXI GRID */
+
+.taxi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* TAXI CARD */
+
+.taxi-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #d9d9d3;
+  border-radius: 14px;
+  background: #e9e9df;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.taxi-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.10);
+}
+
+/* TAXI IMAGE */
+
+.taxi-card-image {
+  display: block;
+  width: 100%;
+  height: 185px;
+  overflow: hidden;
+  background: #f7f8fb;
+}
+
+.taxi-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* padding: 8px; */
+  /* object-fit: contain; */
+  transition: transform 0.4s ease;
+}
+
+.taxi-card:hover .taxi-card-image img {
+  transform: scale(1.06);
+}
+
+/* CARD CONTENT */
+
+.taxi-card-content {
+  padding: 18px 14px 20px;
+  text-align: center;
+}
+
+.taxi-card-category {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: #e6530b;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.taxi-card-content h3 {
+  margin: 0 0 9px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.taxi-card-content h3 a {
+  color: #202020;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.taxi-card-content h3 a:hover {
+  color: #e6530b;
+}
+
+.taxi-card-content p {
+  min-height: 42px;
+  margin: 0 0 16px;
+  color: #707070;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* CALL & WHATSAPP BUTTONS */
+
+.taxi-card-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+}
+
+.taxi-card-actions a {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 8px;
+  border-radius: 30px;
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.taxi-card-actions a span {
+  font-size: 15px;
+}
+
+.taxi-call-btn {
+  background: #326fe0;
+}
+
+.taxi-whatsapp-btn {
+  background: #20c96b;
+}
+
+.taxi-card-actions a:hover {
+  transform: translateY(-3px);
+  filter: brightness(0.92);
+}
+
+/* EMPTY STATE */
+
+.taxi-empty {
+  width: 100%;
+  padding: 45px 20px;
+  text-align: center;
+  background: #fff;
+  border-radius: 14px;
+}
+
+.taxi-empty h3 {
+  color: #202020;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.taxi-empty p {
+  color: #777;
+  margin: 0;
+}
+
+/* LOADING */
+
+.taxi-loading {
+  text-align: center;
+  padding: 30px;
+  color: #777;
+}
+
+/* LAPTOP */
+
+@media (max-width: 1200px) {
+  .taxi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .taxi-section {
+    padding: 55px 18px 65px;
+  }
+
+  .taxi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .taxi-card-image {
+    height: 175px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .taxi-section {
+    padding: 45px 15px 55px;
+  }
+
+  .taxi-section-header {
+    margin-bottom: 28px;
+  }
+
+  .taxi-section-tag {
+    font-size: 14px;
+  }
+
+  .taxi-section-header h2 {
+    font-size: 27px;
+  }
+
+  .taxi-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .taxi-card-image {
+    height: 210px;
+  }
+
+  .taxi-card-content {
+    padding: 19px 15px 21px;
+  }
+
+  .taxi-card-content h3 {
+    font-size: 20px;
+  }
+
+  .taxi-card-content p {
+    font-size: 14px;
+  }
+
+  .taxi-card-actions a {
+    font-size: 13px;
+    padding: 12px 8px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .taxi-card-actions {
+    gap: 6px;
+  }
+
+  .taxi-card-actions a {
+    font-size: 11px;
+  }
+}
+
+
+/* TAXI PRICING */
+
+.taxi-pricing {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.taxi-price-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  background: #f7f5ef;
+  border: 1px solid #e9e2d3;
+  border-radius: 8px;
+}
+
+.taxi-price-item span {
+  color: #666;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.taxi-price-item strong {
+  color: #d88b00;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .taxi-pricing {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .taxi-price-item {
+    padding: 10px;
+  }
+
+  .taxi-price-item strong {
+    font-size: 14px;
+  }
+}
+

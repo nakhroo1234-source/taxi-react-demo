@@ -1,0 +1,377 @@
+
+/* =====================================
+   FAQ & CONTACT SECTION
+===================================== */
+
+.faq-contact-section {
+  width: 100%;
+  padding: 80px 20px;
+  /* background: #e9ebe5; */
+  font-family: 'Inter', sans-serif;
+}
+
+.faq-contact-section .container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* MAIN HEADING */
+
+.faq-contact-heading {
+  max-width: 750px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.faq-contact-heading > span {
+  display: inline-block;
+  color: #e6530b;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.faq-contact-heading h2 {
+  color: #202020;
+  font-family: 'Poppins', sans-serif;
+  font-size: 36px;
+  font-weight: 750;
+  line-height: 1.3;
+  margin: 0 0 12px;
+}
+
+.faq-contact-heading p {
+  color: #707070;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* MAIN GRID */
+
+.faq-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* =====================================
+   LEFT CONTACT FORM
+===================================== */
+
+.contact-form-box {
+  padding: 35px;
+  background: #f7f6ef;
+  border: 1px solid #deded4;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+.contact-form-heading {
+  margin-bottom: 25px;
+}
+
+.contact-form-heading > span {
+  color: #e6530b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.contact-form-heading h3 {
+  color: #202020;
+  font-family: 'Poppins', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.contact-form-heading p {
+  color: #777;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* FORM ROW */
+
+.contact-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.contact-form-group {
+  margin-bottom: 18px;
+}
+
+.contact-form-group label {
+  display: block;
+  color: #333;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.contact-form-group input,
+.contact-form-group textarea {
+  display: block;
+  width: 100%;
+  padding: 13px 15px;
+  color: #222;
+  background: #fff;
+  border: 1px solid #deded4;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.contact-form-group input {
+  height: 48px;
+}
+
+.contact-form-group textarea {
+  min-height: 125px;
+  resize: vertical;
+}
+
+.contact-form-group input:focus,
+.contact-form-group textarea:focus {
+  border-color: #ffbd3d;
+  box-shadow: 0 0 0 3px rgba(255, 189, 61, 0.15);
+}
+
+.contact-form-group input::placeholder,
+.contact-form-group textarea::placeholder {
+  color: #aaa;
+}
+
+/* SUBMIT BUTTON */
+
+.contact-submit-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  min-width: 175px;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 30px;
+  background: #ffbd3d;
+  color: #202020;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-submit-btn:hover {
+  background: #222;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.contact-submit-btn span {
+  font-size: 20px;
+}
+
+.contact-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.contact-form-status {
+  margin: 15px 0 0;
+  color: #267a42;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* =====================================
+   RIGHT FAQ
+===================================== */
+
+.faq-box {
+  padding: 35px;
+  background: #222;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.faq-box-heading {
+  margin-bottom: 25px;
+}
+
+.faq-box-heading > span {
+  color: #ffbd3d;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.faq-box-heading h3 {
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  margin: 9px 0;
+}
+
+.faq-box-heading p {
+  color: #c2c2c2;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* FAQ ITEMS */
+
+.faq-item {
+  margin-bottom: 12px;
+  overflow: hidden;
+  background: #2d2d2d;
+  border: 1px solid #444;
+  border-radius: 9px;
+  transition: all 0.3s ease;
+}
+
+.faq-item.active {
+  border-color: #ffbd3d;
+  background: #303030;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 17px 16px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  text-align: left;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.faq-toggle {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #ffbd3d;
+  color: #222;
+  font-size: 21px;
+  line-height: 1;
+}
+
+.faq-answer {
+  padding: 0 16px 16px;
+}
+
+.faq-answer p {
+  color: #c8c8c8;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* FAQ BOTTOM */
+
+.faq-bottom {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #444;
+}
+
+.faq-bottom span {
+  color: #ffbd3d;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.faq-bottom p {
+  color: #c2c2c2;
+  font-size: 13px;
+  margin: 7px 0 0;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 991px) {
+  .faq-contact-section {
+    padding: 60px 18px;
+  }
+
+  .faq-contact-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .faq-contact-heading h2 {
+    font-size: 31px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 576px) {
+  .faq-contact-section {
+    padding: 45px 15px;
+  }
+
+  .faq-contact-heading {
+    margin-bottom: 30px;
+  }
+
+  .faq-contact-heading h2 {
+    font-size: 26px;
+  }
+
+  .faq-contact-heading p {
+    font-size: 13px;
+  }
+
+  .contact-form-box,
+  .faq-box {
+    padding: 23px 18px;
+  }
+
+  .contact-form-heading h3,
+  .faq-box-heading h3 {
+    font-size: 21px;
+  }
+
+  .contact-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .contact-submit-btn {
+    width: 100%;
+  }
+
+  .faq-question {
+    padding: 15px 12px;
+    font-size: 12px;
+  }
+
+  .faq-answer {
+    padding: 0 12px 14px;
+  }
+}

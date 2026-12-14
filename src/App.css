@@ -1,0 +1,301 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* Remove unwanted outer spacing */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Remove default horizontal overflow */
+body {
+  overflow-x: hidden;
+}
+
+/* Let the main template wrapper use full width */
+.main-header,
+.header-sticky,
+.hero {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+
+
+
+
+/* ===== TAXI HERO FONT DESIGN ===== */
+
+.taxi-hero,
+.taxi-booking-card {
+  font-family: 'Inter', sans-serif;
+}
+
+.taxi-hero-tag {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.taxi-hero-content h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(45px, 5.5vw, 72px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -2px;
+  text-transform: none;
+}
+
+.taxi-hero-content p {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 0.1px;
+}
+
+.taxi-main-btn,
+.taxi-secondary-btn {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.taxi-travel-points {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+.taxi-booking-heading h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.taxi-booking-heading p,
+.taxi-field label,
+.taxi-field input,
+.taxi-field select,
+.taxi-submit-wrap button {
+  font-family: 'Inter', sans-serif;
+}
+
+@media (max-width: 767px) {
+  .taxi-hero-content h1 {
+    font-size: clamp(36px, 9vw, 48px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+
+  .taxi-hero-content p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+
+
+/* Fix RentGo hero content visibility */
+.hero.hero-video {
+  position: relative;
+  /* min-height: 850px; */
+  overflow: hidden;
+}
+
+.hero-bg-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg-video video {
+  width: 100%!important;
+  height: 100%!important;
+  object-fit: cover;
+}
+
+.hero.hero-video > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  padding-top: 0px;
+  padding-bottom: 20px;
+  text-align: center;
+}
+
+.hero-content .section-title {
+  display: block;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.hero-content .section-sub-title,
+.hero-content h1,
+.hero-content p {
+  color: #fff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.hero-content h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.2;
+  margin: 28px 0;
+}
+
+.hero-content p {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.hero-content-btn {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.rent-car-box {
+  position: relative;
+  z-index: 4;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.rent-car-box label,
+.rent-car-box h2 {
+  color: #fff;
+}
+
+.rent-car-box input {
+  color: #222;
+  background: #fff;
+}
+
+.wow {
+  visibility: visible !important;
+}
+
+@media (max-width: 768px) {
+  .hero.hero-video {
+    min-height: auto;
+  }
+
+  .hero-content {
+    padding-top: 100px;
+    padding-bottom: 50px;
+  }
+
+  .rent-car-box {
+    margin-bottom: 25px;
+  }
+}
+
+
+
+
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hero-bg-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-video {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-video::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 15, 25, 0.5);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-video > .container-fluid {
+  position: relative;
+  z-index: 2;
+}
+
+
+
+
+.testimonial-item-rating-silver {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.testimonial-item-rating-silver .testimonial-star {
+  color: #f5b544;
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1;
+}
+
+
+.service-phone-icon {
+  display: inline-block;
+  font-size: 22px;
+  line-height: 1;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+
+
+/*  */
+
+
+
+/* Sidebar mobile and desktop scroll fix */
+.rentgo-sidebar {
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+}
+
+.rentgo-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.rentgo-sidebar::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+
+
+
+
+
+
+
+

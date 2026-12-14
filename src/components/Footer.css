@@ -1,0 +1,411 @@
+
+/* =========================================
+   HARSHU TOUR AND TRAVELS FOOTER
+   UNIQUE CLASS NAMES
+========================================= */
+
+.harshu-footer {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #171717;
+  color: #fff;
+}
+
+/* MAIN SECTION */
+
+.harshu-footer-main {
+  padding: 65px 0 55px;
+  background:
+    radial-gradient(
+      circle at 5% 10%,
+      rgba(255, 189, 61, 0.07),
+      transparent 30%
+    ),
+    #171717;
+}
+
+.harshu-footer-main > .container > .row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 35px;
+  align-items: start;
+  margin: 0;
+}
+
+.harshu-footer-main > .container > .row > div {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  padding: 0;
+}
+
+/* COMPANY LOGO */
+
+.harshu-footer-company {
+  padding-right: 15px;
+}
+
+.harshu-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.harshu-footer-logo img {
+  display: block;
+  width: 230px;
+  height: 105px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.harshu-footer-line {
+  width: 48px;
+  height: 3px;
+  background: #ffbd3d;
+  border-radius: 5px;
+  margin-bottom: 23px;
+}
+
+/* DESCRIPTION */
+
+.harshu-footer-description {
+  color: #bdbdbd;
+  font-size: 13px;
+  line-height: 1.9;
+  margin-bottom: 22px;
+}
+
+/* COMPANY DETAILS */
+
+.harshu-footer-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin: 18px 0;
+}
+
+.harshu-footer-info-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  color: #ffbd3d;
+  background: rgba(255, 189, 61, 0.12);
+  border: 1px solid rgba(255, 189, 61, 0.15);
+  border-radius: 9px;
+  font-size: 19px;
+  transition: 0.3s ease;
+}
+
+.harshu-footer-info-item:hover .harshu-footer-info-icon {
+  color: #171717;
+  background: #ffbd3d;
+}
+
+.harshu-footer-info-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.harshu-footer-info-content span {
+  color: #999;
+  font-size: 12px;
+}
+
+.harshu-footer-info-content p,
+.harshu-footer-info-content a {
+  color: #d0d0d0;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.harshu-footer-info-content a:hover {
+  color: #ffbd3d;
+}
+
+/* GOOGLE MAP */
+
+.harshu-footer-map {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffbd3d;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: 5px;
+  transition: 0.3s ease;
+}
+
+.harshu-footer-map:hover {
+  color: #fff;
+}
+
+/* COLUMN HEADINGS */
+
+.harshu-footer-column h3 {
+  color: #fff;
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 800;
+  margin: 5px 0 0;
+}
+
+.harshu-footer-column > .harshu-footer-line {
+  margin-top: 15px;
+  margin-bottom: 25px;
+}
+
+/* QUICK LINKS AND SERVICES */
+
+.harshu-footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.harshu-footer-column ul li {
+  margin-bottom: 14px;
+}
+
+.harshu-footer-column ul li a {
+  display: inline-block;
+  color: #bdbdbd;
+  font-size: 14px;
+  line-height: 1.7;
+  text-decoration: none;
+  transition: 0.3s ease;
+  overflow-wrap: anywhere;
+}
+
+.harshu-footer-column ul li a::before {
+  content: "›";
+  color: #ffbd3d;
+  font-size: 18px;
+  font-weight: 800;
+  margin-right: 10px;
+}
+
+.harshu-footer-column ul li a:hover {
+  color: #ffbd3d;
+  transform: translateX(4px);
+}
+
+/* CONTACT INFORMATION COLUMN */
+
+.harshu-footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+
+.harshu-footer-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.harshu-footer-contact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  color: #ffbd3d;
+  background: rgba(255, 189, 61, 0.12);
+  border: 1px solid rgba(255, 189, 61, 0.2);
+  border-radius: 10px;
+  font-size: 19px;
+  transition: 0.3s ease;
+}
+
+.harshu-footer-contact-item:hover .harshu-footer-contact-icon {
+  background: #ffbd3d;
+  color: #171717;
+}
+
+.harshu-footer-contact-item > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.harshu-footer-contact-item small {
+  color: #929292;
+  font-size: 12px;
+}
+
+.harshu-footer-contact-item p,
+.harshu-footer-contact-item a {
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.7;
+  font-weight: 500;
+  margin: 0;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.harshu-footer-contact-item a:hover {
+  color: #ffbd3d;
+}
+
+.harshu-footer-empty {
+  color: #aaa;
+  font-size: 13px;
+}
+
+/* BOTTOM FOOTER */
+
+.harshu-footer-bottom {
+  background: #101010;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px 0;
+}
+
+.harshu-footer-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.harshu-footer-bottom-inner > p {
+  color: #999;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* SOCIAL LINKS */
+
+.harshu-footer-social {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.harshu-footer-social a {
+  color: #ccc;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 8px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 5px;
+  transition: 0.3s ease;
+}
+
+.harshu-footer-social a:hover {
+  color: #171717;
+  background: #ffbd3d;
+  border-color: #ffbd3d;
+}
+
+/* PRIVACY LINKS */
+
+.harshu-footer-legal {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.harshu-footer-legal a {
+  color: #999;
+  font-size: 12px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.harshu-footer-legal a:hover {
+  color: #ffbd3d;
+}
+
+/* TABLET */
+
+@media (max-width: 991px) {
+  .harshu-footer-main > .container > .row {
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 35px 25px;
+  }
+
+  .harshu-footer-main > .container > .row > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .harshu-footer-company {
+    max-width: 600px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  .harshu-footer-main {
+    padding: 45px 0 35px;
+  }
+
+  .harshu-footer-main > .container > .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 20px;
+  }
+
+  .harshu-footer-main > .container > .row > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .harshu-footer-logo img {
+    width: 195px;
+    height: 85px;
+  }
+
+  .harshu-footer-column h3 {
+    font-size: 16px;
+  }
+
+  .harshu-footer-column ul li a {
+    font-size: 13px;
+  }
+
+  .harshu-footer-bottom-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 420px) {
+  .harshu-footer-main > .container > .row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .harshu-footer-main > .container > .row > div:first-child {
+    grid-column: auto;
+  }
+
+  .harshu-footer-info-content p,
+  .harshu-footer-info-content a {
+    font-size: 12px;
+  }
+
+  .harshu-footer-bottom-inner {
+    gap: 15px;
+  }
+}
