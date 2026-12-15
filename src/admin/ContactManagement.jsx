@@ -1,8 +1,8 @@
 
 import { useEffect, useState } from "react";
 import "./ContactManagement.css";
-
-const API_URL = "http://localhost:5000";
+import { API_URL } from "../config";
+// const API_URL = "http://localhost:5000";
 
 const initialForm = {
   company_name: "RentGo",

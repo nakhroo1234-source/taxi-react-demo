@@ -14,8 +14,8 @@ import {
 } from "lucide-react";
 
 import "./RoutesManagement.css";
-
-const API = "http://localhost:5000";
+import { API_URL } from "../config";
+// const API = "http://localhost:5000";
 
 const emptyForm = {
   title: "",

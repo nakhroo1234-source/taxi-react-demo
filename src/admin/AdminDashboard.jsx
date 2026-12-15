@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
+import { API_URL } from "../config";
 import BannerManagement from "./BannerManagement";
 import AboutManagement from "./AboutManagement";
 import ServicesManagement from "./ServicesManagement";
@@ -38,7 +38,7 @@ import {
 
 import "./Admin.css";
 
-const API_URL = "http://localhost:5000";
+// const API_URL = "http://localhost:5000";
 
 const navigation = [
   { label: "Dashboard", icon: LayoutDashboard, group: "MAIN" },
