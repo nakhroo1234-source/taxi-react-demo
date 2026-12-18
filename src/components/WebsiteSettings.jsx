@@ -1,7 +1,7 @@
 
 import { useEffect } from "react";
-
-const API_URL = "http://localhost:5000";
+import { API_URL } from "../config";
+// const API_URL = "http://localhost/:5000";
 
 export default function WebsiteSettings() {
   useEffect(() => {
@@ -28,7 +28,6 @@ export default function WebsiteSettings() {
             : `${API_URL}${company.logo.startsWith("/") ? "" : "/"}${company.logo}`;
 
           let favicon = document.getElementById("dynamic-favicon");
-
           if (!favicon) {
             favicon = document.createElement("link");
             favicon.id = "dynamic-favicon";

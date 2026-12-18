@@ -3,8 +3,8 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { MapPin, ArrowRight } from "lucide-react";
 import "./OurRoutes.css";
-
-const API_URL = "http://localhost:5000";
+import { API_URL } from "../config";
+// const API_URL = "http://localhost:5000";
 
 const OurRoutes = () => {
   const [routes, setRoutes] = useState([]);

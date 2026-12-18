@@ -11,7 +11,7 @@ import multer from "multer";
 import path from "path";
 import fs from "fs";
 dotenv.config();
-
+console.log("DATABASE_URL available:", Boolean(process.env.DATABASE_URL));
 const app = express();
 // Banner image upload configuration
 const uploadDir = path.join(process.cwd(), "uploads");

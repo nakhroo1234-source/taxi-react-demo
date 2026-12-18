@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { API_URL } from "../config";
 import {
   Plus,
   Pencil,
@@ -14,8 +15,6 @@ import {
 } from "lucide-react";
 
 import "./RoutesManagement.css";
-import { API_URL } from "../config";
-// const API = "http://localhost:5000";
 
 const emptyForm = {
   title: "",
@@ -28,7 +27,8 @@ const emptyForm = {
 const getImageUrl = (image) => {
   if (!image) return "";
   if (image.startsWith("http")) return image;
-  return `${API}${image.startsWith("/") ? "" : "/"}${image}`;
+
+  return `${API_URL}${image.startsWith("/") ? "" : "/"}${image}`;
 };
 
 const makeSlug = (value) =>
@@ -59,7 +59,7 @@ export default function RoutesManagement() {
     try {
       setLoading(true);
 
-      const response = await fetch(`${API}/api/admin/routes`, {
+      const response = await fetch(`${API_URL}/api/admin/routes`, {
         headers: authHeaders,
       });
 
@@ -140,7 +140,7 @@ export default function RoutesManagement() {
       const formData = new FormData();
       formData.append("image", file);
 
-      const response = await fetch(`${API}/api/admin/routes/upload`, {
+      const response = await fetch(`${API_URL}/api/admin/routes/upload`, {
         method: "POST",
         headers: authHeaders,
         body: formData,
@@ -176,8 +176,8 @@ export default function RoutesManagement() {
       setSaving(true);
 
       const url = editingId
-        ? `${API}/api/admin/routes/${editingId}`
-        : `${API}/api/admin/routes`;
+        ? `${API_URL}/api/admin/routes/${editingId}`
+        : `${API_URL}/api/admin/routes`;
 
       const response = await fetch(url, {
         method: editingId ? "PUT" : "POST",
@@ -208,7 +208,7 @@ export default function RoutesManagement() {
   const toggleStatus = async (route) => {
     try {
       const response = await fetch(
-        `${API}/api/admin/routes/${route.id}`,
+        `${API_URL}/api/admin/routes/${route.id}`,
         {
           method: "PUT",
           headers: {
@@ -242,7 +242,7 @@ export default function RoutesManagement() {
     if (!confirmed) return;
 
     try {
-      const response = await fetch(`${API}/api/admin/routes/${id}`, {
+      const response = await fetch(`${API_URL}/api/admin/routes/${id}`, {
         method: "DELETE",
         headers: authHeaders,
       });
