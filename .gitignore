@@ -1,3 +1,4 @@
+
 # Logs
 logs
 *.log
@@ -7,7 +8,11 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies
 node_modules
+server/node_modules/
+
+# Build files
 dist
 dist-ssr
 *.local
@@ -23,23 +28,13 @@ dist-ssr
 *.sln
 *.sw?
 
-
-
-
 # Environment files
 .env
 .env.*
 !.env.example
-
-# Backend files
 server/.env
 server/.env.*
 !server/.env.example
 
-# Dependencies
-server/node_modules/
 # Backup zip files
 *.zip
-# Uploaded images
-server/uploads/
-server/server/uploads/
