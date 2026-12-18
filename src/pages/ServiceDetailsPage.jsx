@@ -1,9 +1,10 @@
 
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { API_URL } from "../config";
 import "./ServiceDetailsPage.css";
 
-const API_URL = "http://localhost:5000";
+// const API_URL = "http://localhost:5000";
 
 export default function ServiceDetailsPage() {
   const { id } = useParams();
