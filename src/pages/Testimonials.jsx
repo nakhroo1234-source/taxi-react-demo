@@ -6,8 +6,8 @@ import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import "./Testimonials.css";
-
-const API_URL = "http://localhost:5000";
+import { API_URL } from "../config";
+// const API_URL = "http://localhost:5000";
 
 export default function Testimonials() {
   const [testimonials, setTestimonials] = useState([]);

@@ -2,8 +2,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import "./TaxiDetailsPage.css";
-
-const API_URL = "http://localhost:5000";
+import { API_URL } from "../config";
+// const API_URL = "http://localhost:5000";
 
 export default function TaxiDetailsPage() {
   const { id } = useParams();

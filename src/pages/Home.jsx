@@ -10,7 +10,8 @@ import Testimonials from "./Testimonials";
 import Gallery from "./Gallery";
 import { Link } from "react-router-dom";
 import OurRoutes from "./OurRoutes";
-const API_URL = "http://localhost:5000";
+import { API_URL } from "../config";
+// const API_URL = "http://localhost:5000";
 
 export default function Home() {
   const [banners, setBanners] = useState([]);

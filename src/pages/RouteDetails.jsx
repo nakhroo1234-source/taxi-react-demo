@@ -8,8 +8,8 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import "./RouteDetails.css";
-
-const API_URL = "http://localhost:5000";
+import { API_URL } from "../config";
+// const API_URL = "http://localhost:5000";
 
 export default function RouteDetails() {
   const { slug } = useParams();
