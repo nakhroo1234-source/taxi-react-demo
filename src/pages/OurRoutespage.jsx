@@ -2,9 +2,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { API_URL } from "../config";
 import "./OurRoutespage.css";
 
-const API_URL = "http://localhost:5000";
+// const API_URL = "http://localhost:5000";
 
 const getImageUrl = (imagePath) => {
   if (!imagePath) return "/images/default-route.jpg";

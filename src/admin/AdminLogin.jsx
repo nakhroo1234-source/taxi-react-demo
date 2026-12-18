@@ -18,8 +18,6 @@ import {
 
 import "./Admin.css";
 
-// const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
-
 export default function AdminLogin() {
   const navigate = useNavigate();
 
@@ -34,11 +32,22 @@ export default function AdminLogin() {
     logo: "",
   });
 
+  // LOAD COMPANY DETAILS
   useEffect(() => {
     async function fetchCompany() {
       try {
         const response = await fetch(`${API_URL}/api/contact`);
-        const data = await response.json();
+
+        const responseText = await response.text();
+
+        let data = {};
+
+        try {
+          data = JSON.parse(responseText);
+        } catch {
+          console.error("Invalid contact API response:", responseText);
+          return;
+        }
 
         if (response.ok && data.success && data.contact) {
           setCompany((previous) => ({
@@ -54,8 +63,10 @@ export default function AdminLogin() {
     fetchCompany();
   }, []);
 
+  // LOGO URL
   const getLogoUrl = (path) => {
     if (!path) return "";
+
     if (path.startsWith("http")) return path;
 
     if (path.startsWith("/uploads/")) {
@@ -68,8 +79,10 @@ export default function AdminLogin() {
   const companyName =
     company.company_name || "Harshu Tour and Travels";
 
+  // ADMIN LOGIN
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     setError("");
 
     if (!email.trim() || !password) {
@@ -91,7 +104,17 @@ export default function AdminLogin() {
         }),
       });
 
-      const data = await response.json();
+      const responseText = await response.text();
+
+      let data = {};
+
+      try {
+        data = JSON.parse(responseText);
+      } catch {
+        throw new Error(
+          responseText || "Server returned an invalid response."
+        );
+      }
 
       if (!response.ok) {
         throw new Error(
@@ -106,14 +129,20 @@ export default function AdminLogin() {
       }
 
       sessionStorage.setItem("adminToken", data.token);
-      navigate("/admin/dashboard", { replace: true });
+
+      navigate("/admin/dashboard", {
+        replace: true,
+      });
 
     } catch (err) {
+      console.error("Admin login error:", err);
+
       setError(
         err.message === "Failed to fetch"
           ? "Server se connection nahi ho raha. Backend check karein."
           : err.message
       );
+
     } finally {
       setLoading(false);
     }
@@ -130,6 +159,7 @@ export default function AdminLogin() {
 
         {/* BRAND */}
         <div className="travel-login-brand">
+
           <div className="travel-brand-logo">
             {company.logo ? (
               <img
@@ -148,6 +178,7 @@ export default function AdminLogin() {
             <h2>{companyName}</h2>
             <span>TRAVEL & TOUR MANAGEMENT</span>
           </div>
+
         </div>
 
         {/* HERO CONTENT */}
@@ -189,14 +220,17 @@ export default function AdminLogin() {
             </div>
 
             <div className="travel-graphic-bottom">
+
               <div className="travel-graphic-car">
                 <CarFront size={48} />
               </div>
 
               <div className="travel-graphic-road" />
+
             </div>
 
             <div className="travel-floating-card">
+
               <div className="travel-floating-icon">
                 <Route size={19} />
               </div>
@@ -205,12 +239,14 @@ export default function AdminLogin() {
                 <strong>Every Journey</strong>
                 <span>Managed in one place</span>
               </div>
+
             </div>
 
           </div>
 
           {/* FEATURES */}
           <div className="travel-login-features">
+
             <div>
               <ShieldCheck size={17} />
               <span>Secure Access</span>
@@ -225,6 +261,7 @@ export default function AdminLogin() {
               <Route size={17} />
               <span>Smart Operations</span>
             </div>
+
           </div>
 
         </div>
@@ -261,11 +298,13 @@ export default function AdminLogin() {
 
             {/* EMAIL */}
             <div className="travel-form-field">
+
               <label htmlFor="admin-email">
                 Email Address
               </label>
 
               <div className="travel-form-input">
+
                 <Mail size={19} />
 
                 <input
@@ -277,16 +316,20 @@ export default function AdminLogin() {
                   autoComplete="username"
                   required
                 />
+
               </div>
+
             </div>
 
             {/* PASSWORD */}
             <div className="travel-form-field">
+
               <label htmlFor="admin-password">
                 Password
               </label>
 
               <div className="travel-form-input">
+
                 <LockKeyhole size={19} />
 
                 <input
@@ -315,7 +358,9 @@ export default function AdminLogin() {
                     <Eye size={19} />
                   )}
                 </button>
+
               </div>
+
             </div>
 
             {/* ERROR */}
@@ -333,7 +378,9 @@ export default function AdminLogin() {
               disabled={loading}
             >
               <span>
-                {loading ? "Signing In..." : "Sign In to Dashboard"}
+                {loading
+                  ? "Signing In..."
+                  : "Sign In to Dashboard"}
               </span>
 
               {!loading && <ArrowRight size={19} />}
@@ -343,16 +390,20 @@ export default function AdminLogin() {
 
           {/* SECURITY */}
           <div className="travel-login-secure">
+
             <ShieldCheck size={18} />
 
             <div>
               <strong>Secure Login</strong>
               <span>Authorized administrators only</span>
             </div>
+
           </div>
 
           <div className="travel-login-bottom">
-            <span>Need access? Contact your system administrator.</span>
+            <span>
+              Need access? Contact your system administrator.
+            </span>
           </div>
 
         </div>
