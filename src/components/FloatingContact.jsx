@@ -31,7 +31,7 @@ export default function FloatingContact() {
   }, []);
 
   const callNumber = contact.phone1.replace(/\D/g, "");
-  const whatsappNumber = (contact.phone2 || contact.phone1).replace(/\D/g, "");
+  const whatsappNumber = contact.phone1.replace(/\D/g, "");
 
   if (!callNumber && !whatsappNumber) return null;
 
