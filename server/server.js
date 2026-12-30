@@ -187,12 +187,13 @@ function verifyAdmin(req, res, next) {
 }
 
 
-
 app.get("/api/admin/bookings", verifyAdmin, async (req, res) => {
   try {
     const result = await pool.query(
-      `SELECT id, pickup_location, drop_location,
-              pickup_datetime, vehicle_type, status, created_at
+      `SELECT id, customer_name, phone,
+              pickup_location, drop_location,
+              pickup_datetime, vehicle_type, message,
+              status, created_at
        FROM public.bookings
        ORDER BY created_at DESC, id DESC`
     );
@@ -207,6 +208,57 @@ app.get("/api/admin/bookings", verifyAdmin, async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Could not load bookings.",
+    });
+  }
+});
+
+
+
+app.put("/api/admin/bookings/:id", verifyAdmin, async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+
+    const allowedStatuses = [
+      "Pending",
+      "Confirmed",
+      "Completed",
+      "Cancelled",
+    ];
+
+    if (!allowedStatuses.includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid booking status.",
+      });
+    }
+
+    const result = await pool.query(
+      `UPDATE public.bookings
+       SET status = $1
+       WHERE id = $2
+       RETURNING *`,
+      [status, id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "Booking not found.",
+      });
+    }
+
+    return res.json({
+      success: true,
+      message: "Booking status updated successfully.",
+      booking: result.rows[0],
+    });
+  } catch (error) {
+    console.error("Booking status update error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Could not update booking status.",
     });
   }
 });
@@ -291,16 +343,22 @@ app.post("/api/admin/login", async (req, res) => {
 });
 
 
+
 app.post("/api/bookings", async (req, res) => {
   try {
     const {
+      customer_name,
+      phone,
       pickup_location,
       drop_location,
       pickup_datetime,
       vehicle_type,
+      message = "",
     } = req.body;
 
     if (
+      !customer_name?.trim() ||
+      !phone?.trim() ||
       !pickup_location?.trim() ||
       !drop_location?.trim() ||
       !pickup_datetime ||
@@ -308,7 +366,7 @@ app.post("/api/bookings", async (req, res) => {
     ) {
       return res.status(400).json({
         success: false,
-        message: "Please provide all booking details.",
+        message: "Please provide all required booking details.",
       });
     }
 
@@ -323,15 +381,25 @@ app.post("/api/bookings", async (req, res) => {
 
     const result = await pool.query(
       `INSERT INTO public.bookings
-       (pickup_location, drop_location, pickup_datetime, vehicle_type)
-       VALUES ($1, $2, $3, $4)
-       RETURNING id, pickup_location, drop_location,
-                 pickup_datetime, vehicle_type, status, created_at`,
+       (
+         customer_name,
+         phone,
+         pickup_location,
+         drop_location,
+         pickup_datetime,
+         vehicle_type,
+         message
+       )
+       VALUES ($1, $2, $3, $4, $5, $6, $7)
+       RETURNING *`,
       [
+        customer_name.trim(),
+        phone.trim(),
         pickup_location.trim(),
         drop_location.trim(),
         pickupDate.toISOString(),
         vehicle_type.trim(),
+        message.trim(),
       ]
     );
 
@@ -341,11 +409,79 @@ app.post("/api/bookings", async (req, res) => {
       booking: result.rows[0],
     });
   } catch (error) {
-    console.error("Booking creation error:", error.message);
+   console.error("Booking creation error:", error);
 
     return res.status(500).json({
       success: false,
       message: "Could not create booking. Please try again.",
+    });
+  }
+});
+
+
+app.post("/api/enquiries", async (req, res) => {
+  try {
+    const { name, phone, email, message } = req.body;
+
+    if (
+      !name?.trim() ||
+      !phone?.trim() ||
+      !email?.trim() ||
+      !message?.trim()
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Please fill all required fields.",
+      });
+    }
+
+    const result = await pool.query(
+      `INSERT INTO public.enquiries
+       (name, phone, email, message)
+       VALUES ($1, $2, $3, $4)
+       RETURNING *`,
+      [
+        name.trim(),
+        phone.trim(),
+        email.trim(),
+        message.trim(),
+      ]
+    );
+
+    return res.status(201).json({
+      success: true,
+      message: "Enquiry submitted successfully!",
+      enquiry: result.rows[0],
+    });
+  } catch (error) {
+    console.error("Enquiry creation error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Could not submit enquiry.",
+    });
+  }
+});
+
+
+app.get("/api/admin/enquiries", verifyAdmin, async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT id, name, phone, email, message, created_at
+       FROM public.enquiries
+       ORDER BY created_at DESC, id DESC`
+    );
+
+    return res.json({
+      success: true,
+      enquiries: result.rows,
+    });
+  } catch (error) {
+    console.error("Admin enquiries error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Could not load enquiries.",
     });
   }
 });
