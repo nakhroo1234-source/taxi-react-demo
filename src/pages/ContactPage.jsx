@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -11,7 +10,6 @@ import {
 
 import "./ContactPage.css";
 import { API_URL } from "../config";
-// const API_URL = "http://localhost:5000";
 
 const initialContact = {
   company_name: "Harshu Tour and Travels",
@@ -42,6 +40,7 @@ export default function ContactPage() {
   const [loading, setLoading] = useState(true);
   const [submitMessage, setSubmitMessage] = useState("");
   const [submitError, setSubmitError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   // LOAD CONTACT DETAILS
   useEffect(() => {
@@ -77,38 +76,58 @@ export default function ContactPage() {
   };
 
   // CONTACT FORM SUBMIT
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     setSubmitMessage("");
     setSubmitError("");
 
-    if (!contact.email) {
-      setSubmitError(
-        "Company email is not configured. Please call us instead."
+    const fullName = `${formData.fname} ${formData.lname}`.trim();
+
+    try {
+      setSubmitting(true);
+
+      const response = await fetch(`${API_URL}/api/enquiries`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: fullName,
+          phone: formData.phone,
+          email: formData.email,
+          message: formData.message,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.message || "Could not submit enquiry."
+        );
+      }
+
+      setSubmitMessage(
+        "Thank you! Your enquiry has been submitted successfully."
       );
-      return;
+
+      setFormData({
+        fname: "",
+        lname: "",
+        email: "",
+        phone: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("Contact enquiry error:", error);
+
+      setSubmitError(
+        error.message || "Something went wrong. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
     }
-
-    const subject = `Contact enquiry from ${formData.fname} ${formData.lname}`;
-
-    const body = [
-      `Name: ${formData.fname} ${formData.lname}`,
-      `Email: ${formData.email}`,
-      `Phone: ${formData.phone}`,
-      "",
-      "Message:",
-      formData.message,
-    ].join("\n");
-
-    const mailtoUrl =
-      `mailto:${contact.email}` +
-      `?subject=${encodeURIComponent(subject)}` +
-      `&body=${encodeURIComponent(body)}`;
-
-    setSubmitMessage("Opening your email application...");
-
-    window.location.href = mailtoUrl;
   };
 
   // PHONE NUMBERS
@@ -127,7 +146,7 @@ export default function ContactPage() {
       ? `91${whatsappNumber}`
       : whatsappNumber;
 
-  // GOOGLE MAP URL: Extract iframe src if full HTML was saved
+  // GOOGLE MAP URL
   const getMapUrl = (value) => {
     if (!value) return "";
 
@@ -345,7 +364,7 @@ export default function ContactPage() {
 
                   <div className="row">
 
-                    <div className="col-md-6">
+                    <div className="col-md-12">
                       <div className="contact-input-group">
                         <label>First Name</label>
 
@@ -360,21 +379,7 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    <div className="col-md-6">
-                      <div className="contact-input-group">
-                        <label>Last Name</label>
-
-                        <input
-                          type="text"
-                          name="lname"
-                          placeholder="Enter last name"
-                          value={formData.lname}
-                          onChange={handleChange}
-                          required
-                        />
-                      </div>
-                    </div>
-
+                   
                     <div className="col-md-6">
                       <div className="contact-input-group">
                         <label>Email Address</label>
@@ -425,8 +430,9 @@ export default function ContactPage() {
                       <button
                         type="submit"
                         className="contact-submit-btn"
+                        disabled={submitting}
                       >
-                        Send Message <span>→</span>
+                        {submitting ? "Sending..." : "Send Message"} <span>→</span>
                       </button>
 
                       {submitMessage && (

@@ -11,6 +11,7 @@ import Gallery from "./Gallery";
 import { Link } from "react-router-dom";
 import OurRoutes from "./OurRoutes";
 import { API_URL } from "../config";
+
 // const API_URL = "http://localhost:5000";
 
 export default function Home() {
@@ -19,13 +20,15 @@ export default function Home() {
   const [bannerLoading, setBannerLoading] = useState(true);
 
   const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    pickup_location: "",
-    drop_location: "",
-    pickup_date: "",
-    vehicle_type: "Sedan",
-  });
+  name: "",
+  phone: "",
+  pickup_location: "",
+  drop_location: "",
+  travel_date: "",
+  travel_time: "",
+  message: "",
+  vehicle_type: "Sedan",
+});
 
   useEffect(() => {
     async function loadBanners() {
@@ -76,11 +79,77 @@ export default function Home() {
     }));
   };
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    alert("Booking form submitted! Backend connection pending.");
-    console.log("Booking details:", formData);
-  };
+  // const handleSubmit = (event) => {
+  //   event.preventDefault();
+  //   alert("Booking form submitted! Backend connection pending.");
+  //   console.log("Booking details:", formData);
+  // };
+
+
+const handleSubmit = async (event) => {
+  event.preventDefault();
+
+  try {
+    // Check date and time
+    if (!formData.travel_date || !formData.travel_time) {
+      alert("Please select travel date and pickup time.");
+      return;
+    }
+
+    // Convert date and time
+    const selectedDateTime = new Date(
+      `${formData.travel_date}T${formData.travel_time}`
+    );
+
+    if (Number.isNaN(selectedDateTime.getTime())) {
+      alert("Please select a valid date and time.");
+      return;
+    }
+
+    const pickup_datetime = selectedDateTime.toISOString();
+
+    // Send booking details to backend
+    const response = await fetch(`${API_URL}/api/bookings`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        customer_name: formData.name,
+        phone: formData.phone,
+        pickup_location: formData.pickup_location,
+        drop_location: formData.drop_location,
+        pickup_datetime,
+        vehicle_type: formData.vehicle_type || "Sedan",
+        message: formData.message || "",
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Booking failed.");
+    }
+
+    alert("Your taxi booking has been submitted successfully!");
+
+    // Clear form after successful booking
+    setFormData({
+      name: "",
+      phone: "",
+      pickup_location: "",
+      drop_location: "",
+      travel_date: "",
+      travel_time: "",
+      message: "",
+      vehicle_type: "Sedan",
+    });
+
+  } catch (error) {
+    console.error("Booking error:", error);
+    alert(error.message || "Something went wrong. Please try again.");
+  }
+};
 
   const banner = banners[activeSlide];
 

@@ -24,16 +24,11 @@ import RouteDetails from "./pages/RouteDetails";
 import AdminLogin from "./admin/AdminLogin";
 import AdminDashboard from "./admin/AdminDashboard";
 import ScrollToTop from "./ScrollToTop";
+import Booking from "./pages/Booking";
 
 import "./App.css";
 
-function Booking() {
-  return (
-    <div className="container py-5">
-      <h1>Book a Taxi</h1>
-    </div>
-  );
-}
+
 
 function WebsiteLayout() {
   return (
@@ -61,6 +56,7 @@ function WebsiteLayout() {
 
         <Route path="/about" element={<AboutPage />} />
         <Route path="/routes/:slug" element={<RouteDetails />} />
+        <Route path="/booking" element={<Booking />} />
       </Routes>
 
       <Footer />

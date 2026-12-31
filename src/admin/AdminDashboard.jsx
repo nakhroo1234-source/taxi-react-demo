@@ -9,8 +9,10 @@ import TaxisManagement from "./TaxisManagement";
 import TestimonialsManagement from "./TestimonialsManagement";
 import ContactManagement from "./ContactManagement";
 import GalleryManagement from "./GalleryManagement";
-
+import EnquiriesManagement from "./EnquiriesManagement";
+import ReportsManagement from "./ReportsManagement";
 import RoutesManagement from "./RoutesManagement";
+
 import {
   LayoutDashboard,
   Home,
@@ -27,6 +29,7 @@ import {
   Menu,
   X,
   Phone,
+  Mail, // 👈 YAHAN ADD KARO
   RefreshCw,
   ExternalLink,
   MapPin,
@@ -52,9 +55,10 @@ const navigation = [
   { label: "Contact Us", icon: Phone, group: "WEBSITE MANAGEMENT" },
 
   { label: "Bookings", icon: CalendarDays, group: "BUSINESS MANAGEMENT" },
-  { label: "Customers", icon: Users, group: "BUSINESS MANAGEMENT" },
+  { label: "Enquiries", icon: Mail, group: "BUSINESS MANAGEMENT" },
+  // { label: "Customers", icon: Users, group: "BUSINESS MANAGEMENT" },
   { label: "Reports", icon: ChartNoAxesCombined, group: "BUSINESS MANAGEMENT" },
-  { label: "Settings", icon: Settings, group: "BUSINESS MANAGEMENT" },
+  // { label: "Settings", icon: Settings, group: "BUSINESS MANAGEMENT" },
 ];
 
 export default function AdminDashboard() {
@@ -199,6 +203,36 @@ export default function AdminDashboard() {
       setLoading(false);
     }
   };
+
+
+
+  // UPDATE BOOKING STATUS
+  const updateBookingStatus = async (bookingId, status) => {
+    try {
+      const response = await fetch(
+        `${API_URL}/api/admin/bookings/${bookingId}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ status }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Status update failed.");
+      }
+
+      await refreshBookings();
+    } catch (error) {
+      alert(error.message || "Could not update booking status.");
+    }
+  };
+
 
   const countStatus = (status) =>
     bookings.filter(
@@ -469,7 +503,10 @@ export default function AdminDashboard() {
                   Loading bookings...
                 </p>
               ) : (
-                <BookingTable bookings={bookings.slice(0, 5)} />
+                <BookingTable
+  bookings={bookings.slice(0, 5)}
+  updateBookingStatus={updateBookingStatus}
+/>
               )}
             </section>
 
@@ -518,6 +555,8 @@ export default function AdminDashboard() {
         {activePage === "Our Routes" && <RoutesManagement />}
         {activePage === "Contact Us" && <ContactManagement />}
         {activePage === "Gallery" && <GalleryManagement />}
+        {activePage === "Enquiries" && <EnquiriesManagement />}
+        {activePage === "Reports" && <ReportsManagement />}
 
         {/* ALL BOOKINGS */}
         {activePage === "Bookings" && (
@@ -554,7 +593,10 @@ export default function AdminDashboard() {
                   Loading bookings...
                 </p>
               ) : (
-                <BookingTable bookings={bookings} />
+               <BookingTable
+  bookings={bookings}
+  updateBookingStatus={updateBookingStatus}
+/>
               )}
             </section>
           </div>
@@ -602,7 +644,7 @@ export default function AdminDashboard() {
 }
 
 // BOOKING TABLE
-function BookingTable({ bookings }) {
+function BookingTable({ bookings, updateBookingStatus }) {
   if (!bookings.length) {
     return (
       <div className="rentgo-table-message">
@@ -614,57 +656,84 @@ function BookingTable({ bookings }) {
   return (
     <div className="rentgo-table-wrap">
       <table className="rentgo-table">
-        <thead>
-          <tr>
-            <th>Booking ID</th>
-            <th>Pickup Location</th>
-            <th>Drop Location</th>
-            <th>Pickup Date</th>
-            <th>Vehicle</th>
-            <th>Status</th>
-          </tr>
-        </thead>
+       <thead>
+  <tr>
+    <th>Booking ID</th>
+    <th>Customer Name</th>
+    <th>Phone</th>
+    <th>Pickup Location</th>
+    <th>Drop Location</th>
+    <th>Pickup Date</th>
+    {/* <th>Vehicle</th> */}
+    <th>Status</th>
+  </tr>
+</thead>
 
-        <tbody>
-          {bookings.map((booking) => (
-            <tr key={booking.id}>
-              <td>
-                <strong className="rentgo-booking-id">
-                  #{booking.id}
-                </strong>
-              </td>
+       <tbody>
+  {bookings.map((booking) => (
+    <tr key={booking.id}>
+      {/* Booking ID */}
+      <td>
+        <strong className="rentgo-booking-id">
+          #{booking.id}
+        </strong>
+      </td>
 
-              <td>
-                <span className="rentgo-location-cell">
-                  <MapPin size={14} />
-                  {booking.pickup_location || "—"}
-                </span>
-              </td>
+      {/* Customer Name */}
+      <td>{booking.customer_name || "—"}</td>
 
-              <td>{booking.drop_location || "—"}</td>
+      {/* Phone Number */}
+      <td>
+        {booking.phone ? (
+          <a href={`tel:${booking.phone}`}>
+            {booking.phone}
+          </a>
+        ) : (
+          "—"
+        )}
+      </td>
 
-              <td>
-                {booking.pickup_datetime
-                  ? new Date(booking.pickup_datetime).toLocaleString("en-IN")
-                  : "—"}
-              </td>
+      {/* Pickup Location */}
+      <td>
+        <span className="rentgo-location-cell">
+          <MapPin size={14} />
+          {booking.pickup_location || "—"}
+        </span>
+      </td>
 
-              <td>{booking.vehicle_type || "—"}</td>
+      {/* Drop Location */}
+      <td>{booking.drop_location || "—"}</td>
 
-              <td>
-                <span
-                  className={`rentgo-status status-${String(
-                    booking.status || "pending"
-                  )
-                    .toLowerCase()
-                    .replace(/\s+/g, "-")}`}
-                >
-                  {booking.status || "Pending"}
-                </span>
-              </td>
-            </tr>
-          ))}
-        </tbody>
+      {/* Pickup Date */}
+      <td>
+        {booking.pickup_datetime
+          ? new Date(booking.pickup_datetime).toLocaleString("en-IN")
+          : "—"}
+      </td>
+
+      {/* Vehicle */}
+      {/* <td>{booking.vehicle_type || "—"}</td> */}
+
+      {/* Status */}
+    
+<td>
+  <select
+   className="rentgo-booking-status-select"
+    value={booking.status || "Pending"}
+    onChange={(e) =>
+      updateBookingStatus(booking.id, e.target.value)
+    }
+  >
+    <option value="Pending">Pending</option>
+    <option value="Confirmed">Confirmed</option>
+    <option value="Completed">Completed</option>
+    <option value="Cancelled">Cancelled</option>
+  </select>
+</td>
+
+    </tr>
+  ))}
+</tbody>
       </table>
     </div>
   );
